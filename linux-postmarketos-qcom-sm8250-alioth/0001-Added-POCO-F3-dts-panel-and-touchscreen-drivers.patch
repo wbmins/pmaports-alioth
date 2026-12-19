@@ -8,7 +8,7 @@ Subject: [PATCH] Added POCO F3 dts, panel and touchscreen drivers
  .../boot/dts/qcom/sm8250-xiaomi-alioth.dts    | 1344 +++++++++++++++++
  drivers/gpu/drm/panel/Kconfig                 |   10 +
  drivers/gpu/drm/panel/Makefile                |    1 +
- .../gpu/drm/panel/panel-samsung-ams667xx01.c  |  522 +++++++
+ .../gpu/drm/panel/panel-samsung-ams667xx01.c  |  521 +++++++
  drivers/input/touchscreen/Kconfig             |   14 +
  drivers/input/touchscreen/Makefile            |    1 +
  drivers/input/touchscreen/ft8756.c            |  635 ++++++++
@@ -480,7 +480,7 @@ index 000000000000..4652c6241f38
 +
 +// SD870 additional cpu frequency
 +&cpu7_opp_table {
-+	cpu7_opp21: opp-3187200000 {
++	opp-3187200000 {
 +		opp-hz = /bits/ 64 <3187200000>;
 +		opp-peak-kBps = <8368000 51609600>;
 +	};
@@ -1418,7 +1418,7 @@ new file mode 100644
 index 000000000000..751ebd18aeb4
 --- /dev/null
 +++ b/drivers/gpu/drm/panel/panel-samsung-ams667xx01.c
-@@ -0,0 +1,522 @@
+@@ -0,0 +1,521 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +// Copyright (c) 2025 Vitalii Skorkin <nikroksm@mail.ru>
 +
@@ -1901,7 +1901,6 @@ index 000000000000..751ebd18aeb4
 +	dsi->mode_flags = ctx->desc->mode_flags;
 +
 +	dsi->dsc = ctx->desc->dsc;
-+	dsi->dsc_slice_per_pkt = 2;
 +
 +	ret = devm_mipi_dsi_attach(dev, dsi);
 +	if (ret < 0) {
